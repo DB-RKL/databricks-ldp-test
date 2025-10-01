@@ -24,6 +24,7 @@ CREATE OR REFRESH STREAMING TABLE WEATHER_RAW
 COMMENT "Raw weather data streamed in from JSON files."
 AS SELECT * FROM 
   STREAM READ_FILES("/Volumes/${catalog}/${schema}/raw_data/weather/*.json", FORMAT => "json");
+  
 
 -- ==========================================================================
 -- == Incrementally load RAW CUSTOMER CDC from PARQUET                     ==
